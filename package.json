@@ -1,0 +1,63 @@
+{
+  "name": "inferencefi-oracle",
+  "version": "0.1.0",
+  "description": "Independent off-chain reference and test companion for the Inference Finance keeper-push RateOracle and StablePool on HyperEVM testnet: OMER rate-policy vectors with a Foundry replay template, and a read-only TWAP/EMA deviation monitor with dynamic fees and front-running windows. Zero runtime dependencies.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./research": {
+      "types": "./dist/research/index.d.ts",
+      "import": "./dist/research/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "vectors",
+    "foundry/foundry.toml",
+    "foundry/src",
+    "foundry/test",
+    "SPEC.md",
+    "TEST_PLAN.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage --coverage.include=src/** --exclude tests/mutation.test.ts",
+    "check": "npm run typecheck && npm test",
+    "vectors": "tsc -p tsconfig.build.json && node scripts/gen-vectors.mjs",
+    "forge": "cd foundry && forge test"
+  },
+  "keywords": [
+    "oracle",
+    "rate-oracle",
+    "twap",
+    "ema",
+    "stableswap",
+    "dynamic-fee",
+    "foundry",
+    "hyperevm",
+    "inference",
+    "bigint"
+  ],
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@vitest/coverage-v8": "^4.1.12",
+    "fast-check": "^4.11.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
+  }
+}
